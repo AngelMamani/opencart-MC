@@ -1,0 +1,8 @@
+<section class="featured-grid">
+<h3>{{ heading_title }}</h3>
+<div class="row{% if axis == 'horizontal' %} row-cols-2 row-cols-md-3 row-cols-xl-4{% endif %}">
+  {% for product in products %}
+    <div class="col mb-3">{{ product }}</div>
+  {% endfor %}
+</div>
+</section>

@@ -1,0 +1,33 @@
+# Dependencias y compilados
+node_modules/
+dist/
+dist-ssr/
+
+# Secretos y configuración local
+.env
+.env.*
+!.env.local.example
+ACCESO.txt
+opencart/config.php
+opencart/admin/config.php
+opencart/system/config/megacel_gemini.php
+
+# Cachés y sesiones de OpenCart
+opencart/image/cache/
+opencart/system/storage/cache/*
+!opencart/system/storage/cache/index.html
+opencart/system/storage/logs/*
+!opencart/system/storage/logs/index.html
+opencart/system/storage/session/*
+!opencart/system/storage/session/index.html
+opencart/system/storage/upload/*
+!opencart/system/storage/upload/index.html
+
+# Archivos pesados que no hacen falta en el repositorio
+*.zip
+
+# Editor
+.cursor/
+.vscode/
+.idea/
+.DS_Store

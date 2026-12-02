@@ -1,0 +1,36 @@
+{{ header }}{{ column_left }}
+<div id="content">
+	<div class="page-header">
+		<div class="container-fluid">
+			<div class="float-end">
+				<a href="{{ add }}" class="btn btn-primary"><i class="fa-solid fa-plus"></i> {{ button_add_label }}</a>
+				<button type="submit" form="form-manufacturer" formaction="{{ delete }}" onclick="return confirm('{{ text_confirm }}');" class="btn btn-light">{{ button_delete }}</button>
+			</div>
+			<h1>{{ heading_title }}</h1>
+			<ol class="breadcrumb">
+				{% for breadcrumb in breadcrumbs %}
+					<li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+				{% endfor %}
+			</ol>
+		</div>
+	</div>
+	<div class="container-fluid">
+		<p class="mc-guide">{{ text_guide }}</p>
+		<div class="mc-switch">
+			<a href="{{ used }}" class="btn btn-sm {{ filter_used ? 'btn-primary' : 'btn-light' }}">{{ text_used }}</a>
+			<a href="{{ all }}" class="btn btn-sm {{ filter_used ? 'btn-light' : 'btn-primary' }}">{{ text_all_brands }}</a>
+		</div>
+		<div class="card">
+			<div class="card-header"><i class="fa-solid fa-list"></i> {{ text_list }}</div>
+			<div id="manufacturer" class="card-body">{{ list }}</div>
+		</div>
+	</div>
+</div>
+<script type="text/javascript"><!--
+$('#manufacturer').on('click', 'thead a, .pagination a', function(e) {
+    e.preventDefault();
+
+    $('#manufacturer').load(this.href);
+});
+//--></script>
+{{ footer }}

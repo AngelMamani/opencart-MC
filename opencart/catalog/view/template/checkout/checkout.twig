@@ -1,0 +1,157 @@
+{{ header }}
+<div id="checkout-checkout" class="container">
+  <ul class="breadcrumb">
+    {% for breadcrumb in breadcrumbs %}
+      <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+    {% endfor %}
+  </ul>
+  <div class="row">{{ column_left }}
+    <div id="content" class="col">{{ content_top }}
+      <h1>{{ heading_title }}</h1>
+      <ol class="checkout-progress" id="checkout-progress">
+        <li><button type="button" data-step="1">1. Datos</button></li>
+        <li><button type="button" data-step="2">2. Envío</button></li>
+        <li><button type="button" data-step="3">3. Pago</button></li>
+        <li><button type="button" data-step="4">4. Pedido</button></li>
+      </ol>
+
+      <div class="checkout-step" data-step="1">
+        {% if register %}
+          <div id="checkout-register">{{ register }}</div>
+        {% endif %}
+        {% if payment_address %}
+          <div id="checkout-payment-address">{{ payment_address }}</div>
+        {% endif %}
+        {% if shipping_address %}
+          <div id="checkout-shipping-address">{{ shipping_address }}</div>
+        {% endif %}
+      </div>
+
+      <div class="checkout-step" data-step="2" hidden>
+        {% if shipping_method %}
+          <div id="checkout-shipping-method" class="mb-3">{{ shipping_method }}</div>
+        {% endif %}
+        <div class="checkout-nav">
+          <button type="button" class="btn btn-light" data-checkout-back="1">Volver</button>
+          <button type="button" class="btn btn-primary" id="button-shipping-next">Continuar</button>
+        </div>
+      </div>
+
+      <div class="checkout-step" data-step="3" hidden>
+        <div id="checkout-payment-method" class="mb-4">{{ payment_method }}</div>
+        <div class="checkout-nav">
+          <button type="button" class="btn btn-light" data-checkout-back="2">Volver</button>
+          <button type="button" class="btn btn-primary" id="button-payment-next">Continuar</button>
+        </div>
+      </div>
+
+      <div class="checkout-step" data-step="4" hidden>
+        <div class="checkout-nav">
+          <button type="button" class="btn btn-light" data-checkout-back="3">Volver</button>
+        </div>
+        <div id="pickup-summary" class="pickup-summary" hidden>
+          <strong>Retiro en tienda</strong>
+          <p>Puerto Maldonado · -12.588448, -69.195596</p>
+          <a href="https://www.google.com/maps?q=-12.588448,-69.195596" target="_blank" rel="noopener">Abrir la ubicación en el mapa</a>
+        </div>
+        <div id="checkout-confirm">{{ confirm }}</div>
+      </div>
+    </div>
+    {{ content_bottom }}
+  </div>
+  {{ column_right }}
+</div>
+
+<script type="text/javascript"><!--
+window.mcCheckoutMax = 1;
+window.mcCheckoutCurrent = 1;
+
+window.mcCheckoutStep = function(step, scroll) {
+    step = Number(step);
+
+    if (step < 1 || step > window.mcCheckoutMax) {
+        return;
+    }
+
+    window.mcCheckoutCurrent = step;
+
+    document.querySelectorAll('.checkout-step').forEach(function(panel) {
+        panel.hidden = Number(panel.getAttribute('data-step')) !== step;
+    });
+
+    document.querySelectorAll('#checkout-progress button').forEach(function(button) {
+        var number = Number(button.getAttribute('data-step'));
+        button.classList.toggle('is-current', number === step);
+        button.classList.toggle('is-done', number < step);
+        button.disabled = number > window.mcCheckoutMax;
+    });
+
+    if (window.mcSyncPickup) {
+        window.mcSyncPickup();
+    }
+
+    if (scroll !== false) {
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+};
+
+window.mcCheckoutReach = function(step) {
+    window.mcCheckoutMax = Number(step);
+    window.mcCheckoutStep(step);
+};
+
+$(document).ready(function() {
+    $('#input-comment').val('');
+    window.mcCheckoutStep(1, false);
+
+    $('#checkout-progress').on('click', 'button', function() {
+        window.mcCheckoutStep(this.getAttribute('data-step'));
+    });
+
+    $(document).on('click', '[data-checkout-back]', function() {
+        window.mcCheckoutStep(this.getAttribute('data-checkout-back'));
+    });
+
+    $('#button-shipping-next').on('click', function() {
+        if (!$('#shipping-choices input:checked').length) {
+            $('#error-shipping-method').text('Selecciona un método de envío.').addClass('d-block');
+            return;
+        }
+
+        $('#error-shipping-method').removeClass('d-block').empty();
+        window.mcCheckoutReach(3);
+    });
+
+    $('#button-payment-next').on('click', function() {
+        if (!$('#payment-choices input:checked').length) {
+            $('#error-payment-method').text('Selecciona un método de pago.').addClass('d-block');
+            return;
+        }
+
+        $('#error-payment-method').removeClass('d-block').empty();
+        window.mcCheckoutReach(4);
+    });
+});
+
+$(document).ajaxSuccess(function(event, xhr, settings) {
+    var url = settings.url || '';
+    var json = xhr.responseJSON;
+
+    if (!json) {
+        try {
+            json = JSON.parse(xhr.responseText);
+        } catch (error) {
+            return;
+        }
+    }
+
+    if (!json || !json.success) {
+        return;
+    }
+
+    if (url.indexOf('checkout/register.save') !== -1 || url.indexOf('checkout/shipping_address.save') !== -1 || url.indexOf('checkout/payment_address.save') !== -1) {
+        window.mcCheckoutReach(2);
+    }
+});
+//--></script>
+{{ footer }}

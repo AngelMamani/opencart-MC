@@ -1,0 +1,31 @@
+{{ header }}
+<div id="common-success" class="container">
+  <ul class="breadcrumb">
+    {% for breadcrumb in breadcrumbs %}
+      <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+    {% endfor %}
+  </ul>
+  <div class="row">{{ column_left }}
+    <div id="content" class="col">{{ content_top }}
+      <h1>{{ heading_title }}</h1>
+      {% if receipt %}
+        <div class="pay-choice">
+          <h2>Pedido #{{ receipt.order_id }} pendiente</h2>
+          <p>Quedó guardado. El administrador puede aprobarlo o rechazarlo.</p>
+          {% if receipt.history %}
+            <p>También está en tu <a href="{{ receipt.history }}">historial de pedidos</a>.</p>
+          {% endif %}
+          <p><strong>Método de pago:</strong> {{ receipt.payment }}</p>
+          {% if receipt.yape %}
+            <img src="{{ receipt.qr }}" alt="QR de Yape de Angel Damian Mamani Mamani" class="pay-qr"/>
+          {% endif %}
+          <a class="btn pay-whatsapp" href="{{ receipt.whatsapp }}" target="_blank" rel="noopener">{{ receipt.whatsapp_label }}</a>
+        </div>
+      {% else %}
+        {{ text_message }}
+      {% endif %}
+      <div class="text-end"><a href="{{ continue }}" class="btn btn-primary">{{ button_continue }}</a></div>
+      {{ content_bottom }}</div>
+    {{ column_right }}</div>
+</div>
+{{ footer }}

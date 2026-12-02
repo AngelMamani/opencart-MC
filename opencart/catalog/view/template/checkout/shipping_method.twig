@@ -1,0 +1,141 @@
+<fieldset>
+  <legend>{{ heading_title }}</legend>
+  <div id="shipping-choices" class="method-choices"></div>
+  <div id="pickup-place" class="pickup-place" hidden>
+    <strong>Retiro en tienda</strong>
+    <p>Puerto Maldonado · -12.588448, -69.195596</p>
+    <iframe title="Ubicación de la tienda Mega Cel" src="https://maps.google.com/maps?q=-12.588448,-69.195596&amp;hl=es&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <a href="https://www.google.com/maps?q=-12.588448,-69.195596" target="_blank" rel="noopener">Abrir la ubicación en el mapa</a>
+  </div>
+  <p id="shipping-hint" class="method-hint">Completa tu dirección y pulsa Continuar para seleccionar el envío.</p>
+  <input type="hidden" name="shipping_method" value="{{ shipping_method }}" id="input-shipping-method"/>
+  <input type="hidden" name="code" value="{{ code }}" id="input-shipping-code"/>
+  <div id="error-shipping-method" class="invalid-feedback"></div>
+</fieldset>
+<script type="text/javascript"><!--
+function mcEsc(value) {
+    return $('<div>').text(value == null ? '' : value).html();
+}
+
+window.mcLoadShipping = function() {
+    chain.attach(function() {
+        return $.ajax({
+            url: 'index.php?route=checkout/shipping_method.quote&language={{ language }}',
+            dataType: 'json',
+            success: function(json) {
+                if (json['redirect']) {
+                    location = json['redirect'];
+                }
+
+                $('#shipping-choices').empty();
+                $('#error-shipping-method').removeClass('d-block').empty();
+
+                if (json['error']) {
+                    $('#shipping-hint').text('Completa tu dirección y pulsa Continuar para seleccionar el envío.').show();
+                    $('#input-shipping-method').val('');
+                    $('#input-shipping-code').val('');
+
+                    if (String(json['error']).toLowerCase().indexOf('requiere') === -1) {
+                        $('#error-shipping-method').html(json['error']).addClass('d-block');
+                    }
+
+                    if (window.mcResetPayment) {
+                        window.mcResetPayment();
+                    }
+
+                    return;
+                }
+
+                var selected = $('#input-shipping-code').val();
+                var html = '';
+
+                for (var i in json['shipping_methods']) {
+                    if (json['shipping_methods'][i]['error']) {
+                        html += '<div class="alert alert-danger">' + json['shipping_methods'][i]['error'] + '</div>';
+                        continue;
+                    }
+
+                    for (var j in json['shipping_methods'][i]['quote']) {
+                        var quote = json['shipping_methods'][i]['quote'][j];
+                        var id = 'input-shipping-method-' + i + '-' + String(j).replaceAll('_', '-');
+
+                        html += '<label class="method-choice" for="' + id + '">';
+                        html += '<input type="radio" name="shipping_choice" value="' + mcEsc(quote['code']) + '" id="' + id + '"';
+
+                        if (quote['code'] == selected) {
+                            html += ' checked';
+                        }
+
+                        html += '/>';
+                        html += '<span>' + mcEsc(quote['name']) + '</span>';
+                        html += '</label>';
+                    }
+                }
+
+                $('#shipping-choices').html(html);
+                $('#shipping-hint').hide();
+
+                if (window.mcSyncPickup) {
+                    window.mcSyncPickup();
+                }
+
+                if ($('#shipping-choices input:checked').length && window.mcLoadPayment) {
+                    window.mcLoadPayment();
+                } else if (window.mcResetPayment) {
+                    window.mcResetPayment();
+                }
+            },
+            error: function(xhr, ajaxOptions, thrownError) {
+                console.log(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+            }
+        });
+    });
+};
+
+window.mcSyncPickup = function() {
+    var pickup = $('#input-shipping-code').val() === 'pickup.pickup' || $('#shipping-choices input[value="pickup.pickup"]').is(':checked');
+    $('#pickup-place, #pickup-summary').prop('hidden', !pickup);
+};
+
+$(document).on('change', '#shipping-choices input', function() {
+    var code = this.value;
+    var label = $(this).closest('label').find('span').text();
+    $('#pickup-place, #pickup-summary').prop('hidden', code !== 'pickup.pickup');
+
+    chain.attach(function() {
+        return $.ajax({
+            url: 'index.php?route=checkout/shipping_method.save&language={{ language }}',
+            type: 'post',
+            data: {shipping_method: code},
+            dataType: 'json',
+            success: function(json) {
+                if (json['redirect']) {
+                    location = json['redirect'];
+                }
+
+                if (json['error']) {
+                    $('#error-shipping-method').html(json['error']).addClass('d-block');
+                    return;
+                }
+
+                $('#error-shipping-method').removeClass('d-block').empty();
+                $('#input-shipping-method').val(label);
+                $('#input-shipping-code').val(code);
+                $('#input-payment-method').val('');
+                $('#input-payment-code').val('');
+
+                if (window.mcLoadPayment) {
+                    window.mcLoadPayment();
+                }
+            },
+            error: function(xhr, ajaxOptions, thrownError) {
+                console.log(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+            }
+        });
+    });
+});
+
+$(function() {
+    window.mcLoadShipping();
+});
+//--></script>

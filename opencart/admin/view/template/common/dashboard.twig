@@ -1,0 +1,168 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      {% if developer_status %}
+        <div class="float-end">
+          <button type="button" id="button-setting" data-bs-toggle="tooltip" title="{{ button_developer }}" class="btn btn-info"><i class="fa-solid fa-cog"></i></button>
+        </div>
+      {% endif %}
+      <h1>{{ heading_title }}</h1>
+      <ol class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+          <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+  <div class="container-fluid mc-board">
+    <p class="mc-store">{{ store_line }}</p>
+    <div class="mc-kpis">
+      <a class="mc-kpi" href="{{ orders_url }}">
+        <span>{{ text_sales }}</span>
+        <strong>{{ sales_total }}</strong>
+        <small>{{ text_sales_note }}</small>
+      </a>
+      <a class="mc-kpi mc-kpi-alert" href="{{ pending_url }}">
+        <span>{{ text_pending }}</span>
+        <strong>{{ pending_total }}</strong>
+        <small>{{ pending_amount }} · {{ text_pending_note }}</small>
+      </a>
+      <a class="mc-kpi" href="{{ orders_url }}">
+        <span>{{ text_orders }}</span>
+        <strong>{{ orders_total }}</strong>
+        <small>{{ text_orders_note }}</small>
+      </a>
+      <a class="mc-kpi" href="{{ products_url }}">
+        <span>{{ text_stock }}</span>
+        <strong>{{ low_stock }}</strong>
+        <small>{{ text_stock_note }}</small>
+      </a>
+    </div>
+    <div class="mc-split">
+      <section class="mc-card">
+        <header>
+          <h2>{{ text_chart_sales }}</h2>
+          <p>{{ text_chart_sales_note }}</p>
+        </header>
+        {% if sales_empty %}
+          <p class="mc-empty">{{ text_chart_empty }}</p>
+        {% else %}
+          <div class="mc-bars" role="img" aria-label="{{ text_chart_sales }}">
+            {% for day in sales_days %}
+              <div class="mc-bar" title="{{ day.weekday }} {{ day.label }}: {{ day.amount }}">
+                <span style="height: {{ day.height }}%"></span>
+                <small>{{ day.label }}</small>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </section>
+      <section class="mc-card">
+        <header>
+          <h2>{{ text_chart_status }}</h2>
+          <p>{{ text_chart_status_note }}</p>
+        </header>
+        <ul class="mc-meters">
+          {% for status in statuses %}
+            <li>
+              <div><span>{{ status.name }}</span><strong>{{ status.total }}</strong></div>
+              <i class="is-{{ status.tone }}" style="width: {{ status.width }}%"></i>
+            </li>
+          {% endfor %}
+        </ul>
+        {% if payments %}
+          <h3>{{ text_payments }}</h3>
+          <ul class="mc-meters">
+            {% for payment in payments %}
+              <li>
+                <div><span>{{ payment.name }}</span><strong>{{ payment.total }} · {{ payment.amount }}</strong></div>
+                <i class="is-pay" style="width: {{ payment.width }}%"></i>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </section>
+    </div>
+    <div class="mc-split mc-split-wide">
+      <section class="mc-card">
+        <header>
+          <h2>{{ text_recent }}</h2>
+          <a href="{{ orders_url }}">{{ text_view_orders }}</a>
+        </header>
+        {% if orders %}
+          <div class="table-responsive">
+            <table class="table mc-table">
+              <thead>
+                <tr>
+                  <th>{{ text_column_order }}</th>
+                  <th>{{ text_column_customer }}</th>
+                  <th>{{ text_column_payment }}</th>
+                  <th>{{ text_column_status }}</th>
+                  <th class="text-end">{{ text_column_total }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for order in orders %}
+                  <tr>
+                    <td><a href="{{ order.view }}">#{{ order.order_id }}</a><small>{{ order.date }}</small></td>
+                    <td>{{ order.customer }}</td>
+                    <td>{{ order.payment }}</td>
+                    <td>{{ order.status }}</td>
+                    <td class="text-end">{{ order.total }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="mc-empty">{{ text_recent_empty }}</p>
+        {% endif %}
+      </section>
+      <section class="mc-card">
+        <header>
+          <h2>{{ text_catalog }}</h2>
+          <a href="{{ products_url }}">{{ text_view_products }}</a>
+        </header>
+        <ul class="mc-stock">
+          {% for product in products %}
+            <li class="{{ product.low ? 'is-low' : '' }}">
+              <a href="{{ product.edit }}">
+                <span>{{ product.name }}</span>
+                <strong>{{ product.quantity }} {{ text_units }}</strong>
+              </a>
+              <small>{{ product.price }}</small>
+              <i style="width: {{ product.width }}%"></i>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    </div>
+  </div>
+  {{ security }}
+</div>
+<script type="text/javascript"><!--
+$('#button-setting').on('click', function() {
+    $.ajax({
+        url: 'index.php?route=common/developer&user_token={{ user_token }}',
+        dataType: 'html',
+        beforeSend: function() {
+            $('#button-setting').button('loading');
+        },
+        complete: function() {
+            $('#button-setting').button('reset');
+        },
+        success: function(html) {
+            $('#modal-developer').remove();
+
+            $('body').prepend(html);
+
+            $('#modal-developer').modal('show');
+        },
+        error: function(xhr, ajaxOptions, thrownError) {
+            console.log(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+        }
+    });
+});
+//--></script>
+{{ footer }}

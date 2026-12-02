@@ -1,0 +1,93 @@
+<div class="cart-root">
+  <button type="button" class="header-icon cart-open-btn" aria-label="{{ text_items }}" aria-expanded="false" aria-controls="cart-drawer">
+    <i data-lucide="shopping-bag"></i>
+    {% if count %}
+      <span class="cart-badge">{{ count }}</span>
+    {% endif %}
+  </button>
+  <div id="cart-drawer" class="cart-drawer" aria-hidden="true">
+    <button type="button" class="cart-backdrop" aria-label="Cerrar carrito"></button>
+    <aside class="cart-drawer-panel" role="dialog" aria-modal="true" aria-label="Mi carrito">
+      <header class="cart-drawer-head">
+        <div class="cart-drawer-title">
+          <i data-lucide="shopping-bag"></i>
+          <div>
+            <h2>Mi carrito</h2>
+            <span>{% if count == 1 %}1 producto{% else %}{{ count }} productos{% endif %}</span>
+          </div>
+        </div>
+        <button type="button" class="cart-drawer-close" aria-label="Cerrar carrito"><i data-lucide="x"></i></button>
+      </header>
+      {% if products %}
+        <div class="cart-drawer-shipping">
+          <i data-lucide="truck"></i>
+          <p>
+            <strong>Envío solo en Perú</strong>
+            <span>Puerto Maldonado: envío gratis o retiro en tienda. Otros departamentos: Shalom.</span>
+          </p>
+        </div>
+        <ul class="cart-drawer-list">
+          {% for product in products %}
+            <li class="cart-drawer-item">
+              <a class="cart-drawer-media" href="{{ product.href }}">{% if product.thumb %}<img src="{{ product.thumb }}" alt="{{ product.name }}"/>{% endif %}</a>
+              <div class="cart-drawer-body">
+                <div class="cart-drawer-top">
+                  <a href="{{ product.href }}">{{ product.name }}</a>
+                  <form action="{{ remove }}" method="post" data-oc-toggle="ajax" data-oc-load="{{ list }}" data-oc-target="#cart">
+                    <input type="hidden" name="key" value="{{ product.cart_id }}">
+                    <button type="submit" class="cart-remove" aria-label="{{ button_remove }}"><i data-lucide="trash-2"></i></button>
+                  </form>
+                </div>
+                {% if product.option %}
+                  <ul class="cart-drawer-options">
+                    {% for option in product.option %}
+                      <li>{{ option.name }}: {{ option.value }}</li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+                <div class="cart-drawer-foot">
+                  <form action="{{ edit }}" method="post" data-oc-toggle="ajax" data-oc-load="{{ list }}" data-oc-target="#cart" class="cart-stepper">
+                    <input type="hidden" name="key" value="{{ product.cart_id }}">
+                    <input type="hidden" name="quantity" value="{{ product.quantity }}">
+                    <button type="submit" aria-label="Reducir cantidad"{% if product.quantity <= 1 %} disabled{% endif %} onclick="this.form.quantity.value='{{ product.quantity - 1 }}'"><i data-lucide="minus"></i></button>
+                    <span>{{ product.quantity }}</span>
+                    <button type="submit" aria-label="Aumentar cantidad" onclick="this.form.quantity.value='{{ product.quantity + 1 }}'"><i data-lucide="plus"></i></button>
+                  </form>
+                  <strong>{{ product.total }}</strong>
+                </div>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+        <footer class="cart-drawer-summary">
+          {% for total in totals %}
+            <div class="cart-total{% if loop.last %} is-grand{% endif %}">
+              <span>{{ total.title }}</span>
+              <strong>{{ total.text }}</strong>
+            </div>
+          {% endfor %}
+          <p class="cart-note">En la ciudad pagas con efectivo o Yape. Por Shalom se adelanta el 50% con Yape y el resto es contra entrega.</p>
+          <a class="btn btn-primary cart-continue" href="{{ checkout }}">Continuar compra</a>
+          <a class="cart-view" href="{{ cart }}">{{ text_cart }}</a>
+        </footer>
+      {% else %}
+        <div class="cart-empty">
+          <span class="cart-empty-icon"><i data-lucide="shopping-bag"></i></span>
+          <h3>Tu carrito está vacío</h3>
+          <p>Explora la tienda y agrega celulares, accesorios y más.</p>
+          <a class="btn btn-primary" href="{{ home }}">Ver la tienda</a>
+        </div>
+      {% endif %}
+    </aside>
+  </div>
+</div>
+<script>
+  (function () {
+    var drawer = document.getElementById('cart-drawer');
+    var trigger = document.querySelector('.cart-open-btn');
+    if (!drawer || !trigger) return;
+    var open = document.body.classList.contains('cart-open');
+    drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+    trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  })();
+</script>

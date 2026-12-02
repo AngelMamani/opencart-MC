@@ -1,0 +1,77 @@
+{% if products %}
+  {% if error_warning %}
+    <div class="alert alert-danger alert-dismissible"><i data-lucide="circle-alert"></i> {{ error_warning }} <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+  {% endif %}
+  {% if error_stock %}
+    <div class="alert alert-danger alert-dismissible"><i data-lucide="circle-alert"></i> {{ error_stock }} <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+  {% endif %}
+  {% if success %}
+    <div class="alert alert-success alert-dismissible"><i data-lucide="circle-check"></i> {{ success }} <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+  {% endif %}
+  {% if attention %}
+    <div class="alert alert-info"><i data-lucide="info"></i> {{ attention }} <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+  {% endif %}
+  <div id="output-cart" class="cart-layout">
+    <div class="cart-main">
+      <h1>Mi carrito{% if weight %} <span>({{ weight }})</span>{% endif %}</h1>
+      {% for product in products %}
+        <article class="cart-row">
+          <a class="cart-row-media" href="{{ product.href }}">{% if product.thumb %}<img src="{{ product.thumb }}" alt="{{ product.name }}" title="{{ product.name }}"/>{% endif %}</a>
+          <div class="cart-row-body">
+            <div class="cart-row-top">
+              <a href="{{ product.href }}">{{ product.name }}</a>{% if not product.stock %} <span class="text-danger">***</span>{% endif %}
+              <a href="{{ product.remove }}" title="{{ button_remove }}" class="btn btn-danger" aria-label="{{ button_remove }}"><i data-lucide="trash-2"></i></a>
+            </div>
+            <ul>
+              <li>{{ text_model }}: {{ product.model }}</li>
+              {% for option in product.option %}
+                <li>{{ option.name }}: {{ option.value }}</li>
+              {% endfor %}
+              {% if product.subscription %}
+                <li>{{ text_subscription }}: {{ product.subscription }}</li>
+              {% endif %}
+              {% if product.reward %}
+                <li>{{ text_points }}: {{ product.reward }}</li>
+              {% endif %}
+            </ul>
+            <div class="cart-row-foot">
+              <form method="post" data-oc-target="#shopping-cart" class="cart-stepper">
+                <input type="hidden" name="quantity" value="{{ product.quantity }}"/>
+                <input type="hidden" name="key" value="{{ product.cart_id }}"/>
+                <button type="submit" formaction="{{ edit }}" aria-label="Reducir cantidad"{% if product.quantity <= 1 %} disabled{% endif %} onclick="this.form.quantity.value='{{ product.quantity - 1 }}'"><i data-lucide="minus"></i></button>
+                <span>{{ product.quantity }}</span>
+                <button type="submit" formaction="{{ edit }}" aria-label="Aumentar cantidad" onclick="this.form.quantity.value='{{ product.quantity + 1 }}'"><i data-lucide="plus"></i></button>
+              </form>
+              <div class="cart-row-price">
+                <span class="price">{{ product.total }}</span>
+                <small>{{ product.price }}</small>
+              </div>
+            </div>
+            {% if product.minimum %}
+              <small class="invalid-feedback d-block">{{ product.minimum }}</small>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+    <aside class="cart-summary">
+      {% for total in totals %}
+        <div class="cart-total{% if loop.last %} is-grand{% endif %}">
+          <span>{{ total.title }}</span>
+          <strong>{{ total.text }}</strong>
+        </div>
+      {% endfor %}
+      <p class="cart-note">En Puerto Maldonado el envío es gratis o retiras en tienda. A otros departamentos del Perú, el envío es por Shalom.</p>
+      <p class="cart-note">En la ciudad pagas con efectivo o Yape. Por Shalom se adelanta el 50% con Yape y el resto es contra entrega.</p>
+      <a href="{{ checkout }}" class="btn btn-primary">Continuar compra</a>
+      <a href="{{ continue }}" class="cart-view">{{ button_shopping }}</a>
+    </aside>
+  </div>
+{% else %}
+  <div class="cart-empty-page">
+    <span class="cart-empty-icon"><i data-lucide="shopping-bag"></i></span>
+    <h1>Mi carrito</h1>
+    <p>Explora la tienda y agrega celulares, accesorios y más.</p>
+    <a href="{{ continue }}" class="btn btn-primary">{{ button_continue }}</a>
+  </div>
+{% endif %}

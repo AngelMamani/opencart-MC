@@ -1,0 +1,13 @@
+{% if languages|length > 1 %}
+  <form id="form-language" action="{{ action }}" method="post" data-oc-toggle="ajax">
+    <div class="dropdown"><button type="button" class="header-icon dropdown-toggle" data-bs-toggle="dropdown" title="{{ text_language }}" aria-label="{{ text_language }}"><i data-lucide="globe"></i></button>
+      <ul class="dropdown-menu dropdown-menu-end">
+        {% for language in languages %}
+          <li><span role="button" data-code="{{ language.code }}" class="dropdown-item"><img src="{{ language.image }}" alt="{{ language.name }}" title="{{ language.name }}"/> {{ language.name }}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <input type="hidden" name="code" value=""/>
+    <input type="hidden" name="redirect" value="{{ redirect }}"/>
+  </form>
+{% endif %}

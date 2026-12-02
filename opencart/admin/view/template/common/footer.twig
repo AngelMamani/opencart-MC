@@ -1,0 +1,29 @@
+<footer id="footer">{{ text_footer }}<br/>{{ text_version }}</footer></div>
+{% if assistant %}
+<div id="mc-admin-assistant" class="mc-admin-assistant" data-action="{{ assistant }}">
+  <section id="mc-admin-assistant-panel" class="mc-admin-assistant-panel" hidden aria-labelledby="mc-admin-assistant-title">
+    <header class="mc-admin-assistant-head">
+      <img src="{{ assistant_image }}" alt="" width="42" height="42">
+      <div>
+        <h2 id="mc-admin-assistant-title">Celeste</h2>
+        <p>Panel de Mega Cel</p>
+      </div>
+      <button type="button" class="mc-admin-assistant-close" data-mc-close aria-label="Cerrar asistente">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+    <div class="mc-admin-assistant-log" role="log" aria-live="polite"></div>
+    <form class="mc-admin-assistant-form">
+      <label class="visually-hidden" for="mc-admin-assistant-input">Escribe tu pregunta</label>
+      <input id="mc-admin-assistant-input" type="text" maxlength="800" placeholder="Ventas, stock o un producto nuevo" autocomplete="off">
+      <button type="submit">Enviar</button>
+    </form>
+  </section>
+  <button type="button" class="mc-admin-assistant-bubble" aria-expanded="false" aria-controls="mc-admin-assistant-panel" aria-label="Hablar con Celeste">
+    <img src="{{ assistant_image }}" alt="" width="64" height="64">
+  </button>
+</div>
+<script src="view/javascript/megacel-admin-assistant.js?v=1"></script>
+{% endif %}
+<script src="{{ bootstrap }}" type="text/javascript"></script>
+</body></html>

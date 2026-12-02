@@ -1,0 +1,30 @@
+<?php
+
+$_['heading_title'] = 'Panel de control';
+$_['text_store'] = 'Mega Cel · Puerto Maldonado';
+$_['text_sales'] = 'Ventas del mes';
+$_['text_sales_note'] = 'Pedidos registrados, en soles';
+$_['text_pending'] = 'Pedidos pendientes';
+$_['text_pending_note'] = 'Falta aprobar o rechazar';
+$_['text_orders'] = 'Pedidos del mes';
+$_['text_orders_note'] = 'Sin contar los abandonados';
+$_['text_stock'] = 'Stock bajo';
+$_['text_stock_note'] = '8 unidades o menos';
+$_['text_chart_sales'] = 'Ventas de los últimos 14 días';
+$_['text_chart_sales_note'] = 'Incluye los pedidos pendientes. El monto es el total del pedido.';
+$_['text_chart_empty'] = 'Todavía no hay pedidos en estos 14 días.';
+$_['text_chart_status'] = 'Pedidos por estado';
+$_['text_chart_status_note'] = 'Lo que hay que atender primero.';
+$_['text_payments'] = 'Cómo pagaron';
+$_['text_recent'] = 'Últimos pedidos';
+$_['text_recent_empty'] = 'No hay pedidos registrados.';
+$_['text_catalog'] = 'Catálogo activo';
+$_['text_view_orders'] = 'Ver pedidos';
+$_['text_view_pending'] = 'Revisar pendientes';
+$_['text_view_products'] = 'Ver productos';
+$_['text_column_order'] = 'Pedido';
+$_['text_column_customer'] = 'Cliente';
+$_['text_column_payment'] = 'Pago';
+$_['text_column_status'] = 'Estado';
+$_['text_column_total'] = 'Total';
+$_['text_units'] = 'u.';

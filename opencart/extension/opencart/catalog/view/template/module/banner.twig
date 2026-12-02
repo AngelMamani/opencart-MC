@@ -1,0 +1,82 @@
+<div id="carousel-banner-{{ module }}" class="carousel slide{% if effect == 'fade' %} carousel-fade{% endif %}{% if items == 1 and controls %} home-stage{% endif %}" data-bs-ride="carousel">
+  {% if indicators and banners|batch(items)|length > 1 %}
+    <div class="carousel-indicators">
+      {% set banner_row = 0 %}
+      {% for banner in banners|batch(items) %}
+        <button type="button" data-bs-target="#carousel-banner-{{ module }}" data-bs-slide-to="{{ banner_row }}"{% if banner_row == 0 %} class="active"{% endif %}></button>
+        {% set banner_row = banner_row + 1 %}
+      {% endfor %}
+    </div>
+  {% endif %}
+  <div class="carousel-inner">
+    {% set banner_row = 0 %}
+    {% for carousel in banners|batch(items) %}
+      <div class="carousel-item{% if banner_row == 0 %} active{% endif %}">
+        <div class="row justify-content-center">
+          {% for banner in carousel %}
+            <div class="col-{{ (12 / items)|round }} text-center">
+              {% if items == 1 and controls %}
+                <div class="stage">
+                  {% if banner.link %}
+                    <a class="stage-media" href="{{ banner.link }}"><img src="image/catalog/megacel/slider2.png" alt="{{ banner.title }}" class="img-fluid"/></a>
+                    {% if banner.title %}<a class="stage-caption" href="{{ banner.link }}">{{ banner.title }}</a>{% endif %}
+                  {% else %}
+                    <div class="stage-media"><img src="image/catalog/megacel/slider2.png" alt="{{ banner.title }}" class="img-fluid"/></div>
+                    {% if banner.title %}<p class="stage-caption">{{ banner.title }}</p>{% endif %}
+                  {% endif %}
+                </div>
+              {% elseif banner.link %}
+                <a href="{{ banner.link }}"><img src="{{ banner.image }}" alt="{{ banner.title }}" class="img-fluid"/></a>
+              {% else %}
+                <img src="{{ banner.image }}" alt="{{ banner.title }}" class="img-fluid"/>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% set banner_row = banner_row + 1 %}
+    {% endfor %}
+  </div>
+  {% if controls and banners|batch(items)|length > 1 %}
+    <button type="button" class="carousel-control-prev" data-bs-target="#carousel-banner-{{ module }}" data-bs-slide="prev" aria-label="Anterior"><i data-lucide="chevron-left"></i></button>
+    <button type="button" class="carousel-control-next" data-bs-target="#carousel-banner-{{ module }}" data-bs-slide="next" aria-label="Siguiente"><i data-lucide="chevron-right"></i></button>
+  {% endif %}
+  {% if items == 1 and controls %}
+    <section class="brand-strip" aria-label="Marcas que ofrecemos">
+      <h2>Marcas que ofrecemos</h2>
+      <div class="brand-strip-viewport">
+        <div class="brand-strip-track">
+          <ul>
+            <li><a href="index.php?route=product/manufacturer.info&amp;language=es-cl&amp;manufacturer_id=8"><img src="image/catalog/megacel/brands/apple.png" alt="Apple"/></a></li>
+            <li><a href="index.php?route=product/manufacturer.info&amp;language=es-cl&amp;manufacturer_id=11"><img src="image/catalog/megacel/brands/samsung.png" alt="Samsung"/></a></li>
+            <li><a href="index.php?route=product/manufacturer.info&amp;language=es-cl&amp;manufacturer_id=12"><img src="image/catalog/megacel/brands/xiaomi.png" alt="Xiaomi"/></a></li>
+            <li><a href="index.php?route=product/manufacturer.info&amp;language=es-cl&amp;manufacturer_id=13"><img src="image/catalog/megacel/brands/honor.png" alt="Honor"/></a></li>
+            <li><a href="index.php?route=product/manufacturer.info&amp;language=es-cl&amp;manufacturer_id=14"><img src="image/catalog/megacel/brands/romax.png" alt="Romax"/></a></li>
+            <li><a href="index.php?route=product/manufacturer.info&amp;language=es-cl&amp;manufacturer_id=15"><img src="image/catalog/megacel/brands/redd.png" alt="Redd"/></a></li>
+            <li><a href="index.php?route=product/manufacturer.info&amp;language=es-cl&amp;manufacturer_id=16"><img src="image/catalog/megacel/brands/bossney.png" alt="Bossney"/></a></li>
+            <li><a href="index.php?route=product/manufacturer.info&amp;language=es-cl&amp;manufacturer_id=17"><img src="image/catalog/megacel/brands/ewtto.png" alt="Ewtto"/></a></li>
+          </ul>
+          <ul aria-hidden="true">
+            <li><a href="index.php?route=product/manufacturer.info&amp;language=es-cl&amp;manufacturer_id=8" tabindex="-1"><img src="image/catalog/megacel/brands/apple.png" alt=""/></a></li>
+            <li><a href="index.php?route=product/manufacturer.info&amp;language=es-cl&amp;manufacturer_id=11" tabindex="-1"><img src="image/catalog/megacel/brands/samsung.png" alt=""/></a></li>
+            <li><a href="index.php?route=product/manufacturer.info&amp;language=es-cl&amp;manufacturer_id=12" tabindex="-1"><img src="image/catalog/megacel/brands/xiaomi.png" alt=""/></a></li>
+            <li><a href="index.php?route=product/manufacturer.info&amp;language=es-cl&amp;manufacturer_id=13" tabindex="-1"><img src="image/catalog/megacel/brands/honor.png" alt=""/></a></li>
+            <li><a href="index.php?route=product/manufacturer.info&amp;language=es-cl&amp;manufacturer_id=14" tabindex="-1"><img src="image/catalog/megacel/brands/romax.png" alt=""/></a></li>
+            <li><a href="index.php?route=product/manufacturer.info&amp;language=es-cl&amp;manufacturer_id=15" tabindex="-1"><img src="image/catalog/megacel/brands/redd.png" alt=""/></a></li>
+            <li><a href="index.php?route=product/manufacturer.info&amp;language=es-cl&amp;manufacturer_id=16" tabindex="-1"><img src="image/catalog/megacel/brands/bossney.png" alt=""/></a></li>
+            <li><a href="index.php?route=product/manufacturer.info&amp;language=es-cl&amp;manufacturer_id=17" tabindex="-1"><img src="image/catalog/megacel/brands/ewtto.png" alt=""/></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  {% endif %}
+</div>
+<script type="text/javascript"><!--
+$(document).ready(function() {
+    new bootstrap.Carousel(document.querySelector('#carousel-banner-{{ module }}'), {
+        ride: 'carousel',
+        interval: {{ interval|escape('js') }},
+        wrap: true
+    });
+});
+//--></script>
